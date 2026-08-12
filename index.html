@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برای اونی که زندگیمو تغییر داد ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif;background:#09070d;color:#fff}
+body{overflow-x:hidden}canvas{position:fixed;inset:0;z-index:0}.page{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:min(760px,100%);background:rgba(20,14,27,.76);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:32px 22px;box-shadow:0 20px 80px rgba(0,0,0,.45);backdrop-filter:blur(12px);text-align:center}
+.fade{animation:fade 1s ease both}@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,7vw,58px);line-height:1.45;margin:8px 0 14px}h2{font-size:clamp(24px,5vw,38px);line-height:1.6;margin:8px 0 18px}
+p{font-size:18px;line-height:2.1;color:#eee;margin:10px auto;max-width:650px}.small{font-size:14px;color:#bbb}
+button{border:0;border-radius:999px;padding:13px 25px;margin-top:22px;background:#fff;color:#171018;font-size:16px;cursor:pointer}
+.heart{font-size:46px;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.12)}}
+.progress{height:3px;background:rgba(255,255,255,.12);border-radius:10px;margin-bottom:22px;overflow:hidden}.progress span{display:block;height:100%;background:#ff9db7;transition:width .6s}
+.memory{margin:18px 0;padding:10px;border-radius:20px;background:rgba(255,255,255,.06)}
+.photo{width:100%;max-height:68vh;border-radius:16px;object-fit:contain;display:block;margin:auto}
+.quote{font-size:23px;line-height:2;color:#fff;margin:26px 0}.final{font-size:20px;line-height:2.2}.signature{margin-top:25px;font-size:16px;color:#ffb7c9}
+</style></head>
+<body><canvas id="stars"></canvas><div class="page"><main class="card" id="app"></main></div>
+<script>
+const app=document.getElementById('app'),canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:90},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.2,a:Math.random(),s:Math.random()*.008+.002}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.a+=s.s;if(s.a>1||s.a<.15)s.s*=-1;ctx.globalAlpha=s.a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+let step=0;
+const pages=["<div class=\"fade\"><h2>یه چیز کوچولو برات آماده کردم</h2><br><button onclick=\"startMusicAndNext()\">بازش کن❤️</button></div>",
+`<div class="fade"><div class="heart">❤️</div><div class="small">یک صفحه، فقط برای یک نفر</div><h1>برای عزیزالسلطنه‌ام</h1><p>که معنی زندگی رو برایم تغییر داد</p><button onclick="startIntro()">ادامه❤️</button></div>`,
+`<div class="fade"><div class="small"></div><h2>۱۱ ماه از داستانمون گذشت...</h2><p>از یک آشنایی ساده شروع شد، از حرف زدن‌ها گذشت، به دیدار رسید و حالا رسیدم به جایی که زندگیمو بدون تو نمی‌تونم تصور کنم.</p><h3>برای تو، که شدی دلیل ادامه دادنم</h3><h3>برای تو، که شدی دختر نازم</h3><p>تو دلیل لبخندهای یواشکی منی که هیچ‌کس علتش رو نمی‌فهمه</p><p>توی شلوغ‌ترین روزها هم یک فکر از تو کافیه تا دلم آروم بگیره</p><h3>از مسیری که باهم طی کردیم...</h3><button onclick="next()">ادامه ❤️</button></div>`,
+`<div class="fade"><h2>از این اولین قاب دونفرمون گذشت...</h2><div class="memory"><img class="photo" src="4.jpg" alt="اولین قاب دونفرمو"></div><button onclick="next()">ادامه❤️</button></div>`,
+`<div class="fade"><h3>از تمام قرار ها و روز هایی که گذروندیم...</h3><div class="memory"><img class="photo" src="5.jpg"><img class="photo" src="6.jpg"><img class="photo" src="7.jpg"><img class="photo" src="8.jpg"><img class="photo" src="9.jpg"><img class="photo" src="10.jpg"><img class="photo" src="11.jpg"><img class="photo" src="12.jpg"></div><button onclick="next()">ادامه❤️</button></div>`,
+`<div class="fade"><p class="final">داستانمون از اون بیرون رفتنای یواشکی و پنهونی رسید به اینجا:</p><div class="memory"><img class="photo" src="gol.jpg" alt="گل"></div><button onclick="next()">ادامه ❤️</button></div>`,
+`<div class="fade"><h2>بعدشم اینجا ❤️</h2><div class="memory"><img class="photo" src="khoone.jpg" alt="خاطره خانه"></div><button onclick="next()">ادامه❤️</button></div>`,
+`<div class="fade"><div class="heart">❤️</div><p class="final">ولی هنوز جاهای قشنگش مونده.<br>کلی روزای خوب که قراره کنار هم تجربشون کنیم. روزایی که اوایل تو رویاهامون بود ولی الان داره به واقعیت تبدیل میشه</p><p>من از آینده فقط یه چیز می‌خوام، اینکه تو توی اون باشی</p><p>دوستت دارم عزیزتر از جانم</p><p>«تولدت مبارکمون دختر ناز بابایی ❤️»</p><p>با عشق، رستمعلی خان قاجارِ مانیا❤️</p><div class="signature">❤️</div></div>`
+];
+function render(){app.innerHTML='<div class="progress"><span style="width:'+((step+1)/pages.length*100)+'%"></span></div>'+pages[step]}
+function next(){step=Math.min(step+1,pages.length-1);render();scrollTo({top:0,behavior:'smooth'})}render();
+
+function startMusicAndNext() {
+    const audio = document.getElementById('bg-music');
+    if (audio) {
+        audio.play().catch(e => console.log("Autoplay prevented"));
+    }
+    next();
+}
+
+</script><audio id="bg-music" src="music.mp3" loop></audio>
+<button id="music-btn" style="position:fixed;top:10px;right:10px;z-index:999;border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;">🎵</button>
+
+<script>
+const bgMusic = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-btn');
+
+musicBtn.addEventListener('click', () => {
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.innerText = '⏸';
+    } else {
+        bgMusic.pause();
+        musicBtn.innerText = '🎵';
+    }
+});
+
+function startIntro() {
+    bgMusic.play().catch(e => console.log("Autoplay blocked, user interaction needed"));
+    musicBtn.innerText = '⏸';
+    next();
+}
+
+function startMusicAndNext() {
+    const audio = document.getElementById('bg-music');
+    if (audio) {
+        audio.play().catch(e => console.log("Autoplay prevented"));
+    }
+    next();
+}
+
+</script>
+
+</body></html>
